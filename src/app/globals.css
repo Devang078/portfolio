@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Option D — Ocean Graphite */
+  --ink: #1a1c1e;
+  --ink-soft: #2c3238;
+  --muted: #4a5560;
+  --paper: #f4f5f7;
+  --paper-elevated: #fafbfc;
+  --line: rgba(26, 28, 30, 0.1);
+  --accent: #1f7a8c;
+  --accent-bright: #2b9aad;
+  --accent-glow: rgba(31, 122, 140, 0.18);
+  --mesh-1: #d9e4ea;
+  --mesh-2: #e4ecf0;
+  --mesh-3: #eef2f5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-paper-elevated: var(--paper-elevated);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-glow: var(--accent-glow);
+  --font-display: var(--font-outfit);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  /* Prevent rubber-band overscroll so the page stays put at the top/bottom */
+  overscroll-behavior-y: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+  /* Avoid layout shift when the fixed header toggles blur/background */
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent-glow);
+  color: var(--ink);
+}
+
+.atmosphere {
+  background:
+    radial-gradient(ellipse 85% 65% at 12% 8%, var(--mesh-1) 0%, transparent 58%),
+    radial-gradient(ellipse 70% 55% at 92% 4%, var(--mesh-2) 0%, transparent 52%),
+    radial-gradient(ellipse 55% 40% at 68% 88%, var(--mesh-3) 0%, transparent 55%),
+    linear-gradient(165deg, #e8eef2 0%, var(--paper) 48%, #e6ebef 100%);
+}
+
+.atmosphere-soft {
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 0%, rgba(217, 228, 234, 0.7) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 100%, rgba(228, 236, 240, 0.55) 0%, transparent 50%),
+    var(--paper);
+}
+
+.grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+.section-pad {
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.section-y {
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+}
+
+.container-narrow {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
+
+/* Prefer wrapping over horizontal overflow on narrow viewports */
+p,
+li,
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* Hero portrait — architectural frame ticks */
+.hero-portrait__tick {
+  position: absolute;
+  z-index: 30;
+  width: 1.15rem;
+  height: 1.15rem;
+  pointer-events: none;
+  color: var(--accent);
+}
+
+.hero-portrait__tick::before,
+.hero-portrait__tick::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.hero-portrait__tick::before {
+  width: 100%;
+  height: 1.5px;
+}
+
+.hero-portrait__tick::after {
+  width: 1.5px;
+  height: 100%;
+}
+
+.hero-portrait__tick--tl {
+  top: 0.65rem;
+  left: 0.65rem;
+}
+
+.hero-portrait__tick--tl::before,
+.hero-portrait__tick--tl::after {
+  top: 0;
+  left: 0;
+}
+
+.hero-portrait__tick--tr {
+  top: 0.65rem;
+  right: 0.65rem;
+}
+
+.hero-portrait__tick--tr::before,
+.hero-portrait__tick--tr::after {
+  top: 0;
+  right: 0;
+}
+
+.hero-portrait__tick--bl {
+  bottom: 0.65rem;
+  left: 0.65rem;
+}
+
+.hero-portrait__tick--bl::before {
+  bottom: 0;
+  left: 0;
+}
+
+.hero-portrait__tick--bl::after {
+  bottom: 0;
+  left: 0;
+}
+
+.hero-portrait__tick--br {
+  bottom: 0.65rem;
+  right: 0.65rem;
+}
+
+.hero-portrait__tick--br::before,
+.hero-portrait__tick--br::after {
+  bottom: 0;
+  right: 0;
 }
