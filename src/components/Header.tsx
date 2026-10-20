@@ -106,7 +106,7 @@ export function Header() {
       >
         <div className="container-narrow flex h-16 items-center justify-between gap-3 md:h-[4.25rem]">
           <div className="min-w-0 select-none">
-            <LogoWordmark size={36} name={site.name} subtitle={site.role} />
+            <LogoWordmark size={40} name={site.name} subtitle={site.role} />
           </div>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
